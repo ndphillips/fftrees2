@@ -1,0 +1,33 @@
+Package: fftrees2
+Type: Package
+Title: Fast-and-Frugal Decision Trees
+Version: 0.1.0
+Authors@R: c(
+    person("Nathaniel", "Phillips", role = c("aut", "cre"),
+           email = "Nathaniel.D.Phillips.is@gmail.com",
+           comment = c(ORCID = "0000-0002-8969-7013")),
+    person("Hansjoerg", "Neth", role = "aut",
+           email = "h.neth@uni.kn",
+           comment = c(ORCID = "0000-0001-5427-3141")),
+    person("Jan", "Woike", role = "aut",
+           comment = c(ORCID = "0000-0002-6816-121X")),
+    person("Wolfgang", "Gaissmaier", role = "aut",
+           comment = c(ORCID = "0000-0001-6273-178X")))
+Description: Create, visualize, and evaluate fast-and-frugal decision trees
+    (FFTs) for binary classification. FFTs are simple, transparent decision
+    algorithms that use few cues and require minimal computation, making them
+    easy to understand, communicate, and apply. This is a ground-up rewrite
+    of the original FFTrees package with improved performance and code quality.
+License: MIT + file LICENSE
+URL: https://github.com/ndphillips/fftrees2
+BugReports: https://github.com/ndphillips/fftrees2/issues
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 4.1.0)
+Imports:
+    cli
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.3
+Language: en-US
