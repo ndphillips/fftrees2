@@ -51,11 +51,13 @@ fit_trees <- function(formula, data, params) {
     params = params
   )
 
-  # Step 5: Rank trees by goal
+  # Step 5: Rank trees by goal (reorders definitions, stats, decisions, level_stats)
   ranked <- rank_trees(
     definitions = grown$definitions,
     stats = applied$stats,
-    goal = params$goal
+    goal = params$goal,
+    decisions = applied$decisions,
+    level_stats = applied$level_stats
   )
 
   list(
@@ -65,8 +67,8 @@ fit_trees <- function(formula, data, params) {
     definitions = ranked$definitions,
     n_trees = nrow(ranked$definitions),
     stats_train = ranked$stats,
-    decisions_train = applied$decisions,
-    level_stats_train = applied$level_stats,
+    decisions_train = ranked$decisions,
+    level_stats_train = ranked$level_stats,
     cue_stats = cue_stats,
     best_train = ranked$best_tree
   )

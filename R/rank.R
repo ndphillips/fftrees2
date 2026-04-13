@@ -5,22 +5,29 @@
 
 #' Rank trees by a goal statistic
 #'
-#' Reorders tree definitions and statistics so that tree 1 is the best
-#' according to the specified goal. For accuracy goals, higher is better.
+#' Reorders tree definitions, statistics, decisions, and level stats
+#' so that tree 1 is the best according to the specified goal.
+#' For accuracy goals, higher is better.
 #' For cost, lower (more negative) is better.
 #'
 #' @param definitions Data frame of tree definitions.
 #' @param stats Data frame of tree statistics (one row per tree).
 #' @param goal Character. The goal statistic to rank by.
+#' @param decisions List of per-tree decision data frames (optional).
+#' @param level_stats List of per-tree level stats data frames (optional).
 #'
-#' @return A list with reordered `definitions` and `stats`, plus
-#'   `best_tree` (integer index of the best tree).
+#' @return A list with reordered `definitions`, `stats`, `decisions`,
+#'   `level_stats`, plus `best_tree` (integer index of the best tree)
+#'   and `rank_order` (original indices in new order).
 #'
 #' @keywords internal
-rank_trees <- function(definitions, stats, goal) {
+rank_trees <- function(definitions, stats, goal,
+                       decisions = NULL, level_stats = NULL) {
 
   if (nrow(stats) == 0L) {
-    return(list(definitions = definitions, stats = stats, best_tree = NA_integer_))
+    return(list(definitions = definitions, stats = stats,
+                decisions = decisions, level_stats = level_stats,
+                best_tree = NA_integer_, rank_order = integer(0)))
   }
 
   # Rank: higher is better for all goals (cost is already negated)
@@ -34,9 +41,20 @@ rank_trees <- function(definitions, stats, goal) {
   stats$tree <- seq_len(nrow(stats))
   rownames(stats) <- NULL
 
+  # Reorder decisions and level_stats to match new tree order
+  if (!is.null(decisions)) {
+    decisions <- decisions[rank_order]
+  }
+  if (!is.null(level_stats)) {
+    level_stats <- level_stats[rank_order]
+  }
+
   list(
     definitions = definitions,
     stats = stats,
-    best_tree = 1L
+    decisions = decisions,
+    level_stats = level_stats,
+    best_tree = 1L,
+    rank_order = rank_order
   )
 }

@@ -2,9 +2,20 @@
 % Please edit documentation in R/plot_tree.R
 \name{plot_tree}
 \alias{plot_tree}
-\title{Plot an FFT tree diagram}
+\title{Plot an FFT tree diagram with icon arrays}
 \usage{
-plot_tree(x, tree = 1L, data_type = "train", main = "FFT", ...)
+plot_tree(
+  x,
+  tree = 1L,
+  data_type = "train",
+  main = "FFT",
+  decisions = NULL,
+  n_per_icon = NULL,
+  decision_labels = c("False", "True"),
+  .grid_step = NULL,
+  .icon_cex = NULL,
+  ...
+)
 }
 \arguments{
 \item{x}{An fft object.}
@@ -15,10 +26,15 @@ plot_tree(x, tree = 1L, data_type = "train", main = "FFT", ...)
 
 \item{main}{Character. Plot title.}
 
+\item{decisions}{List of per-tree decision data frames (optional).}
+
+\item{n_per_icon}{Cases per icon. NULL = auto-scale.}
+
+\item{decision_labels}{Character vector of length 2.}
+
 \item{...}{Additional parameters.}
 }
 \description{
-Draws a visual representation of a fast-and-frugal tree, showing
-each node's cue, threshold, direction, and exit.
+Plot an FFT tree diagram with icon arrays
 }
 \keyword{internal}

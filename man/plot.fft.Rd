@@ -4,7 +4,16 @@
 \alias{plot.fft}
 \title{Plot an fft object}
 \usage{
-\method{plot}{fft}(x, data = "train", what = "all", tree = NULL, main = NULL, ...)
+\method{plot}{fft}(
+  x,
+  data = "train",
+  what = "all",
+  tree = NULL,
+  main = NULL,
+  decision_labels = c("False", "True"),
+  n_per_icon = NULL,
+  ...
+)
 }
 \arguments{
 \item{x}{An object of class `"fft"`.}
@@ -13,7 +22,7 @@
 Default: `"train"`.}
 
 \item{what}{Character. What to plot:
-- `"all"`: tree diagram + confusion matrix + ROC (default).
+- `"all"`: header + tree + icons + confusion + accuracy levels + ROC (default).
 - `"tree"`: tree diagram only.
 - `"roc"`: ROC space only.
 - `"cues"`: cue accuracies in ROC space.}
@@ -21,6 +30,13 @@ Default: `"train"`.}
 \item{tree}{Integer. Which tree to plot. Default: best training tree.}
 
 \item{main}{Character. Main plot title. Default: auto-generated.}
+
+\item{decision_labels}{Character vector of length 2.
+Labels for negative/positive decisions. Default: c("False", "True").}
+
+\item{n_per_icon}{Integer. Number of cases per icon in the icon array.
+If NULL (default), automatically determined so that at most ~50 icons
+appear per side.}
 
 \item{...}{Additional graphical parameters.}
 }

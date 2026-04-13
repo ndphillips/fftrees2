@@ -4,22 +4,17 @@
 \alias{plot_confusion}
 \title{Plot a confusion matrix}
 \usage{
-plot_confusion(hi, fa, mi, cr, main = "Confusion Matrix", ...)
+plot_confusion(hi, fa, mi, cr, decision_labels = c("False", "True"), ...)
 }
 \arguments{
-\item{hi}{Integer. Hits (true positives).}
+\item{hi, fa, mi, cr}{Integer counts.}
 
-\item{fa}{Integer. False alarms (false positives).}
-
-\item{mi}{Integer. Misses (false negatives).}
-
-\item{cr}{Integer. Correct rejections (true negatives).}
-
-\item{main}{Character. Plot title.}
+\item{decision_labels}{Character vector of length 2.}
 
 \item{...}{Additional parameters.}
 }
 \description{
-Plot a confusion matrix
+Each cell shows the outcome icon at the top (shape = truth class,
+colour = correct/error) and the count below. No background fill.
 }
 \keyword{internal}

@@ -4,7 +4,7 @@
 \alias{rank_trees}
 \title{Rank trees by a goal statistic}
 \usage{
-rank_trees(definitions, stats, goal)
+rank_trees(definitions, stats, goal, decisions = NULL, level_stats = NULL)
 }
 \arguments{
 \item{definitions}{Data frame of tree definitions.}
@@ -12,14 +12,20 @@ rank_trees(definitions, stats, goal)
 \item{stats}{Data frame of tree statistics (one row per tree).}
 
 \item{goal}{Character. The goal statistic to rank by.}
+
+\item{decisions}{List of per-tree decision data frames (optional).}
+
+\item{level_stats}{List of per-tree level stats data frames (optional).}
 }
 \value{
-A list with reordered `definitions` and `stats`, plus
-  `best_tree` (integer index of the best tree).
+A list with reordered `definitions`, `stats`, `decisions`,
+  `level_stats`, plus `best_tree` (integer index of the best tree)
+  and `rank_order` (original indices in new order).
 }
 \description{
-Reorders tree definitions and statistics so that tree 1 is the best
-according to the specified goal. For accuracy goals, higher is better.
+Reorders tree definitions, statistics, decisions, and level stats
+so that tree 1 is the best according to the specified goal.
+For accuracy goals, higher is better.
 For cost, lower (more negative) is better.
 }
 \keyword{internal}

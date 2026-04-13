@@ -2,11 +2,22 @@
 % Please edit documentation in R/plot.R
 \name{plot_all}
 \alias{plot_all}
-\title{Plot all panels (tree + confusion + ROC)}
+\title{Plot all panels: header + tree + bottom row}
 \usage{
-plot_all(x, tree, data_type, stats, main, ...)
+plot_all(
+  x,
+  tree,
+  data_type,
+  stats,
+  decisions,
+  plot_data,
+  main,
+  decision_labels,
+  n_per_icon,
+  ...
+)
 }
 \description{
-Plot all panels (tree + confusion + ROC)
+Plot all panels: header + tree + bottom row
 }
 \keyword{internal}
